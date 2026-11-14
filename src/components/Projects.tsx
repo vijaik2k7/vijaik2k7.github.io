@@ -88,13 +88,16 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
   return (
     <section
       id="projects"
-      className={`py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
+      className={`py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
         isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
       }`}
     >
-      {/* Section Header */}
       <div className="mb-8">
-        <h2 className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight ${isDark ? 'text-white' : 'text-stone-900'}`}>
+        <h2
+          className={`text-2xl sm:text-3xl font-serif font-semibold tracking-tight ${
+            isDark ? 'text-white' : 'text-stone-900'
+          }`}
+        >
           Web Utilities
         </h2>
         <p className={`text-xs sm:text-sm font-mono mt-1 ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
@@ -102,12 +105,13 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
         </p>
       </div>
 
-      {/* Grid of Projects */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((proj) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {projects.map((proj, index) => (
           <div
             key={proj.id}
-            className={`border rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 group hover:-translate-y-1 ${
+            className={`relative border rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 group hover:-translate-y-0.5 ${
+              index === 0 ? 'md:col-span-2' : ''
+            } ${
               isDark
                 ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#EA832B]/50'
                 : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#EA832B] shadow-sm'
@@ -115,80 +119,88 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                  isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-[#e8e2d4] border-[#d8cfbe]'
-                }`}>
+                <div
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                    isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-[#e8e2d4] border-[#d8cfbe]'
+                  }`}
+                >
                   {renderIcon(proj.icon)}
                 </div>
-                <span className={`text-[10px] uppercase font-mono font-semibold px-2 py-0.5 rounded-full border ${
-                  isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0] border-[#d8cfbe] text-stone-800'
-                }`}>
+                <span
+                  className={`text-[10px] uppercase font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
+                    isDark
+                      ? 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                      : 'bg-[#e4ddd0] border-[#d8cfbe] text-stone-800'
+                  }`}
+                >
                   {proj.badge}
                 </span>
               </div>
 
-              <h3 className={`font-mono font-bold text-base mb-2 group-hover:text-[#EA832B] transition-colors ${
-                isDark ? 'text-white' : 'text-stone-900'
-              }`}>
-                {proj.name}
-              </h3>
-
-              <p className={`text-xs leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-stone-700'}`}>
-                {proj.description}
-              </p>
-            </div>
-
-            <div>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {proj.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                      isDark ? 'bg-zinc-900/80 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0]/70 border-[#d8cfbe] text-stone-700'
-                    }`}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className={`flex items-center justify-between pt-3 border-t ${
-                isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
-              }`}>
+              <h3
+                className={`font-display font-semibold text-base sm:text-lg mb-1.5 group-hover:text-[#EA832B] transition-colors ${
+                  isDark ? 'text-white' : 'text-stone-900'
+                }`}
+              >
                 {proj.url ? (
                   <a
                     href={proj.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 text-xs font-mono font-semibold hover:underline ${
-                      isDark ? 'text-[#EA832B]' : 'text-[#D6721C]'
-                    }`}
+                    className="after:absolute after:inset-0 focus:outline-none"
                   >
-                    <span>Launch App</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    {proj.name}
                   </a>
                 ) : (
-                  <span className={`text-[11px] font-mono px-2 py-0.5 rounded border font-semibold ${
-                    isDark ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-amber-500/15 border-amber-600/30 text-amber-800'
-                  }`}>
-                    {proj.status || 'Physical Spec'}
-                  </span>
+                  proj.name
                 )}
+              </h3>
 
-                {proj.githubUrl && (
-                  <a
-                    href={proj.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-1.5 rounded-md transition-colors ${
-                      isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                    title="View Source on GitHub"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
+              <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-stone-700'}`}>
+                {proj.description}
+              </p>
+            </div>
+
+            <div
+              className={`flex items-center justify-between pt-3 border-t ${
+                isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
+              }`}
+            >
+              {proj.url ? (
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold ${
+                    isDark ? 'text-[#EA832B]' : 'text-[#D6721C]'
+                  }`}
+                >
+                  <span>Launch App</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              ) : (
+                <span
+                  className={`text-[11px] font-mono px-2 py-0.5 rounded border font-semibold ${
+                    isDark
+                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                      : 'bg-amber-500/15 border-amber-600/30 text-amber-800'
+                  }`}
+                >
+                  {proj.status || 'Physical Spec'}
+                </span>
+              )}
+
+              {proj.githubUrl && (
+                <a
+                  href={proj.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`relative z-10 p-1.5 rounded-md transition-colors ${
+                    isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-600 hover:text-stone-900'
+                  }`}
+                  title="View Source on GitHub"
+                  aria-label={`${proj.name} source on GitHub`}
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
         ))}

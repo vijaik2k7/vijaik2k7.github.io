@@ -3,8 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid #EA832B;
+    outline-offset: 2px;
   }
 }
 
@@ -80,12 +87,30 @@
 }
 
 /* Long-form article */
-.markdown-content.article p {
-  line-height: 1.8;
+.markdown-content.article {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.125rem;
+}
+
+.markdown-content.article p,
+.markdown-content.article li {
+  line-height: 1.78;
+}
+
+.markdown-content.article h2,
+.markdown-content.article h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  letter-spacing: -0.01em;
 }
 
 .markdown-content.article h2 {
-  margin-top: 2rem;
+  font-size: 1.55rem;
+  margin-top: 2.25rem;
+}
+
+.markdown-content.article h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75rem;
 }
 
 .markdown-content.article h2:first-child {

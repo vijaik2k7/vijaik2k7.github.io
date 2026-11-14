@@ -14,8 +14,8 @@ function HomePage({ theme }: { theme: ThemeMode }) {
   return (
     <>
       <Hero theme={theme} />
-      <Projects theme={theme} />
       <Writing theme={theme} />
+      <Projects theme={theme} />
     </>
   );
 }

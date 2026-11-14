@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { ThemeMode } from '../types';
 import { posts } from '../writing/posts';
 
@@ -13,33 +14,56 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
   return (
     <section
       id="writing"
-      className={`py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
+      className={`py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
         isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
       }`}
     >
-      <h2 className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight mb-8 ${isDark ? 'text-white' : 'text-stone-900'}`}>
-        Writing
-      </h2>
+      <div className="mb-6">
+        <h2
+          className={`text-2xl sm:text-3xl font-serif font-semibold tracking-tight ${
+            isDark ? 'text-white' : 'text-stone-900'
+          }`}
+        >
+          Writing
+        </h2>
+        <p className={`text-xs sm:text-sm font-mono mt-1 ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
+          Essays on AI, systems, and human judgment.
+        </p>
+      </div>
 
-      <ul className="flex flex-col gap-4">
+      <ul className={`divide-y ${isDark ? 'divide-zinc-800/70' : 'divide-[#d8cfbe]'}`}>
         {posts.map((post) => (
           <li key={post.slug}>
             <Link
               to={`/writing/${post.slug}`}
-              className={`block border rounded-2xl p-5 transition-all duration-200 group hover:-translate-y-0.5 ${
-                isDark
-                  ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#EA832B]/50'
-                  : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#EA832B] shadow-sm'
-              }`}
+              className="group block py-5 first:pt-2 last:pb-2 transition-colors"
             >
-              <h3 className={`font-serif font-bold text-lg leading-snug mb-2 group-hover:text-[#EA832B] transition-colors ${
-                isDark ? 'text-white' : 'text-stone-900'
-              }`}>
-                {post.title}
-              </h3>
-              <p className={`text-xs font-mono ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-                {post.date} • {post.minutes} min read
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <h3
+                    className={`font-serif font-semibold text-lg sm:text-xl leading-snug group-hover:text-[#EA832B] transition-colors ${
+                      isDark ? 'text-white' : 'text-stone-900'
+                    }`}
+                  >
+                    {post.title}
+                  </h3>
+                  <p
+                    className={`text-sm leading-relaxed font-sans max-w-2xl ${
+                      isDark ? 'text-zinc-400' : 'text-stone-700'
+                    }`}
+                  >
+                    {post.summary}
+                  </p>
+                  <p className={`text-xs font-mono pt-1 ${isDark ? 'text-zinc-500' : 'text-stone-500'}`}>
+                    {post.date} • {post.minutes} min read
+                  </p>
+                </div>
+                <ArrowUpRight
+                  className={`w-4 h-4 shrink-0 mt-1.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#EA832B] ${
+                    isDark ? 'text-zinc-600' : 'text-stone-400'
+                  }`}
+                />
+              </div>
             </Link>
           </li>
         ))}

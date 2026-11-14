@@ -278,7 +278,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
           <span>Back to Portfolio</span>
         </Link>
 
-        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full border border-[#FF5500]/40 bg-[#FF5500]/10 text-[#FF5500] font-bold">
+        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full border border-[#EA832B]/40 bg-[#EA832B]/10 text-[#EA832B] font-bold">
           Gemini API • Browser Only
         </span>
       </div>
@@ -286,7 +286,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
       {/* Main Title Banner */}
       <div className="mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#FF5500] flex items-center justify-center text-white shadow-lg shadow-[#FF5500]/25 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#EA832B] flex items-center justify-center text-white shadow-lg shadow-[#EA832B]/25 shrink-0">
             <Zap className="w-5 h-5" />
           </div>
           <div>
@@ -310,7 +310,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Key className="w-4 h-4 text-[#FF5500]" />
+            <Key className="w-4 h-4 text-[#EA832B]" />
             <span className={`text-xs font-mono font-bold ${isDark ? 'text-zinc-200' : 'text-stone-800'}`}>
               Gemini API Key
             </span>
@@ -348,7 +348,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                 href="https://aistudio.google.com/app/apikey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#FF5500] hover:underline font-bold"
+                className="text-[#EA832B] hover:underline font-bold"
               >
                 Get a free Gemini API key →
               </a>
@@ -361,7 +361,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                   placeholder="AIzaSy..."
                   value={tempApiKey}
                   onChange={(e) => setTempApiKey(e.target.value)}
-                  className={`w-full px-3 py-2 pr-10 rounded-xl border text-xs font-mono focus:outline-none focus:border-[#FF5500] ${
+                  className={`w-full px-3 py-2 pr-10 rounded-xl border text-xs font-mono focus:outline-none focus:border-[#EA832B] ${
                     isDark
                       ? 'bg-zinc-900 border-zinc-700 text-white placeholder-zinc-600'
                       : 'bg-white border-[#c8bca8] text-stone-900 placeholder-stone-400'
@@ -380,7 +380,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                 <button
                   onClick={handleSaveApiKey}
                   disabled={!tempApiKey.trim()}
-                  className="px-4 py-2 bg-[#FF5500] text-white text-xs font-mono font-bold rounded-xl hover:bg-[#e04b00] disabled:opacity-50 transition-colors shadow-md"
+                  className="px-4 py-2 bg-[#EA832B] text-white text-xs font-mono font-bold rounded-xl hover:bg-[#D6721C] disabled:opacity-50 transition-colors shadow-md"
                 >
                   Save Key
                 </button>
@@ -430,7 +430,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
               onClick={() => setActiveTab('camera')}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-mono font-bold transition-all ${
                 activeTab === 'camera'
-                  ? 'bg-[#FF5500] text-white shadow-md'
+                  ? 'bg-[#EA832B] text-white shadow-md'
                   : isDark
                   ? 'text-zinc-400 hover:text-white'
                   : 'text-stone-700 hover:text-stone-900'
@@ -443,7 +443,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
               onClick={() => setActiveTab('text')}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-mono font-bold transition-all ${
                 activeTab === 'text'
-                  ? 'bg-[#FF5500] text-white shadow-md'
+                  ? 'bg-[#EA832B] text-white shadow-md'
                   : isDark
                   ? 'text-zinc-400 hover:text-white'
                   : 'text-stone-700 hover:text-stone-900'
@@ -470,7 +470,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                   <canvas ref={canvasRef} className="hidden" />
 
                   {/* Camera Viewfinder Overlay */}
-                  <div className="absolute inset-0 pointer-events-none border-2 border-dashed border-[#FF5500]/50 m-6 rounded-xl flex items-center justify-center">
+                  <div className="absolute inset-0 pointer-events-none border-2 border-dashed border-[#EA832B]/50 m-6 rounded-xl flex items-center justify-center">
                     <div className="text-center bg-black/50 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white/80 text-[11px] font-mono">
                       Center food product or ingredient list in frame
                     </div>
@@ -491,7 +491,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                   <div className="absolute bottom-6 inset-x-0 flex items-center justify-center gap-4">
                     <button
                       onClick={capturePhoto}
-                      className="w-16 h-16 rounded-full border-4 border-white bg-[#FF5500] hover:bg-[#e04b00] active:scale-95 transition-all shadow-xl flex items-center justify-center"
+                      className="w-16 h-16 rounded-full border-4 border-white bg-[#EA832B] hover:bg-[#D6721C] active:scale-95 transition-all shadow-xl flex items-center justify-center"
                       title="Take Snapshot"
                     >
                       <Camera className="w-7 h-7 text-white" />
@@ -505,7 +505,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                       <p className="text-xs font-mono text-zinc-300 max-w-sm">{cameraError}</p>
                       <button
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 bg-[#FF5500] text-white text-xs font-mono font-bold rounded-xl flex items-center gap-2 hover:bg-[#e04b00] transition-colors"
+                        className="px-4 py-2 bg-[#EA832B] text-white text-xs font-mono font-bold rounded-xl flex items-center gap-2 hover:bg-[#D6721C] transition-colors"
                       >
                         <Upload className="w-4 h-4" />
                         <span>Upload Photo File Instead</span>
@@ -541,7 +541,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                     <button
                       onClick={handleAnalyze}
                       disabled={isLoading}
-                      className="flex-1 py-3 px-4 bg-[#FF5500] hover:bg-[#e04b00] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#FF5500]/20 disabled:opacity-50 transition-all"
+                      className="flex-1 py-3 px-4 bg-[#EA832B] hover:bg-[#D6721C] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#EA832B]/20 disabled:opacity-50 transition-all"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>Analyze with Gemini 3.8 Flash</span>
@@ -586,7 +586,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                   placeholder="e.g., Doritos Nacho Cheese Tortilla Chips (Corn, Vegetable Oil, Maltodextrin, Salt, Cheddar Cheese, Monosodium Glutamate...)"
                   value={textDescription}
                   onChange={(e) => setTextDescription(e.target.value)}
-                  className={`w-full p-3.5 rounded-xl border text-xs font-mono focus:outline-none focus:border-[#FF5500] transition-all ${
+                  className={`w-full p-3.5 rounded-xl border text-xs font-mono focus:outline-none focus:border-[#EA832B] transition-all ${
                     isDark
                       ? 'bg-zinc-900 border-zinc-700 text-white placeholder-zinc-600'
                       : 'bg-white border-[#c8bca8] text-stone-900 placeholder-stone-400'
@@ -606,8 +606,8 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
                       onClick={() => setTextDescription(preset)}
                       className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-all ${
                         isDark
-                          ? 'bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-[#FF5500]'
-                          : 'bg-[#e4ddd0] border-[#c8bca8] text-stone-800 hover:border-[#FF5500]'
+                          ? 'bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-[#EA832B]'
+                          : 'bg-[#e4ddd0] border-[#c8bca8] text-stone-800 hover:border-[#EA832B]'
                       }`}
                     >
                       + {preset}
@@ -619,7 +619,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
               <button
                 onClick={handleAnalyze}
                 disabled={isLoading || !textDescription.trim()}
-                className="w-full py-3.5 px-4 bg-[#FF5500] hover:bg-[#e04b00] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#FF5500]/20 disabled:opacity-50 transition-all mt-2"
+                className="w-full py-3.5 px-4 bg-[#EA832B] hover:bg-[#D6721C] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#EA832B]/20 disabled:opacity-50 transition-all mt-2"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Analyze Product Description</span>
@@ -629,9 +629,9 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
 
           {/* Loading Radar Overlay */}
           {isLoading && (
-            <div className="mt-6 p-6 border rounded-2xl bg-[#FF5500]/5 border-[#FF5500]/30 flex flex-col items-center justify-center text-center space-y-3 animate-pulse">
-              <div className="w-12 h-12 rounded-full border-4 border-[#FF5500] border-t-transparent animate-spin" />
-              <p className="text-xs font-mono font-bold text-[#FF5500]">{loadingStep}</p>
+            <div className="mt-6 p-6 border rounded-2xl bg-[#EA832B]/5 border-[#EA832B]/30 flex flex-col items-center justify-center text-center space-y-3 animate-pulse">
+              <div className="w-12 h-12 rounded-full border-4 border-[#EA832B] border-t-transparent animate-spin" />
+              <p className="text-xs font-mono font-bold text-[#EA832B]">{loadingStep}</p>
               <p className={`text-[11px] font-mono ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
                 Evaluating nutritional profile, sodium/sugar ratios &amp; food additives...
               </p>
@@ -671,7 +671,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
 
               <div className="flex-1 text-center sm:text-left">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-zinc-700/50 bg-black/10 dark:bg-white/5 text-[10px] font-mono font-semibold uppercase mb-2">
-                  <Sparkles className="w-3 h-3 text-[#FF5500]" />
+                  <Sparkles className="w-3 h-3 text-[#EA832B]" />
                   <span>Gemini AI Verdict</span>
                 </div>
                 <h2 className={`text-xl sm:text-2xl font-serif font-bold tracking-tight mb-2 ${isDark ? 'text-white' : 'text-stone-900'}`}>
@@ -728,7 +728,7 @@ export const FoodAnalyzerPage: React.FC<FoodAnalyzerPageProps> = ({ theme }) => 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-zinc-800/40">
               <button
                 onClick={handleReset}
-                className="w-full sm:w-auto px-6 py-3 bg-[#FF5500] hover:bg-[#e04b00] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#FF5500]/20 transition-all"
+                className="w-full sm:w-auto px-6 py-3 bg-[#EA832B] hover:bg-[#D6721C] text-white rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#EA832B]/20 transition-all"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Scan Another Product</span>
