@@ -68,7 +68,7 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
   ];
 
   const renderIcon = (iconName: string) => {
-    const iconClass = isDark ? 'text-[#D97757]' : 'text-[#FF5500]';
+    const iconClass = 'text-[#EA832B]';
     switch (iconName) {
       case 'scan':
         return <ScanLine className={`w-5 h-5 ${iconClass}`} />;
@@ -109,23 +109,25 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
             key={proj.id}
             className={`border rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 group hover:-translate-y-1 ${
               isDark
-                ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#FF5500]/50'
-                : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#FF5500] shadow-sm'
+                ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#EA832B]/50'
+                : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#EA832B] shadow-sm'
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <div className="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center border border-zinc-700/20">
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                  isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-[#e8e2d4] border-[#d8cfbe]'
+                }`}>
                   {renderIcon(proj.icon)}
                 </div>
                 <span className={`text-[10px] uppercase font-mono font-semibold px-2 py-0.5 rounded-full border ${
-                  isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0] border-[#c8bca8] text-stone-800'
+                  isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0] border-[#d8cfbe] text-stone-800'
                 }`}>
                   {proj.badge}
                 </span>
               </div>
 
-              <h3 className={`font-mono font-bold text-base mb-2 group-hover:text-[#FF5500] transition-colors ${
+              <h3 className={`font-mono font-bold text-base mb-2 group-hover:text-[#EA832B] transition-colors ${
                 isDark ? 'text-white' : 'text-stone-900'
               }`}>
                 {proj.name}
@@ -142,7 +144,7 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                   <span
                     key={idx}
                     className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                      isDark ? 'bg-zinc-900/80 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0]/70 border-[#c8bca8] text-stone-700'
+                      isDark ? 'bg-zinc-900/80 border-zinc-800 text-zinc-400' : 'bg-[#e4ddd0]/70 border-[#d8cfbe] text-stone-700'
                     }`}
                   >
                     {tag}
@@ -158,7 +160,9 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                     href={proj.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#FF5500] hover:underline"
+                    className={`inline-flex items-center gap-1 text-xs font-mono font-semibold hover:underline ${
+                      isDark ? 'text-[#EA832B]' : 'text-[#D6721C]'
+                    }`}
                   >
                     <span>Launch App</span>
                     <ExternalLink className="w-3.5 h-3.5" />

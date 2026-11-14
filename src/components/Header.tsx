@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, X, Wrench, Home, PenLine } from 'lucide-react';
 import { ThemeMode } from '../types';
 
@@ -11,10 +11,24 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const isDark = theme === 'dark';
   const location = useLocation();
+  const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
 
   const [scrolledPastHero, setScrolledPastHero] = useState<boolean>(!isHomePage);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     if (!isHomePage) {
@@ -40,7 +54,16 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
   const scrollToSection = (id: string) => {
     setIsMenuOpen(false);
-    if (!isHomePage) return;
+    if (!isHomePage) {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -77,9 +100,10 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               }`}
               title="Navigation Menu"
               aria-label="Navigation Menu"
+              aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? (
-                <X className="w-4 h-4 text-[#FF5500]" />
+                <X className="w-4 h-4 text-[#EA832B]" />
               ) : (
                 <Menu className="w-4 h-4" />
               )}
@@ -96,10 +120,10 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
             }`}
           >
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full overflow-hidden border border-[#D97757]/40 shadow-sm group-hover:border-[#FF5500] transition-colors shrink-0">
+              <div className="w-8 h-8 rounded-full overflow-hidden border border-[#EA832B]/40 shadow-sm group-hover:border-[#EA832B] transition-colors shrink-0">
                 <img src="./profile.png" alt="Vijai Rangan" className="w-full h-full object-cover" />
               </div>
-              <span className={`font-serif font-bold text-base tracking-tight group-hover:text-[#FF5500] transition-colors ${
+              <span className={`font-serif font-bold text-base tracking-tight group-hover:text-[#EA832B] transition-colors ${
                 isDark ? 'text-white' : 'text-stone-900'
               }`}>
                 Vijai Rangan
@@ -112,11 +136,13 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               className={`ml-3 p-1.5 rounded-lg border text-xs transition-colors ${
                 isDark
                   ? 'border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
-                  : 'border-[#d8cfbe] text-stone-500 hover:text-stone-900 hover:bg-[#e4ddd0]'
+                  : 'border-[#d8cfbe] text-stone-600 hover:text-stone-900 hover:bg-[#e4ddd0]'
               }`}
-              title="Menu"
+              title="Navigation Menu"
+              aria-label="Navigation Menu"
+              aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X className="w-3.5 h-3.5 text-[#FF5500]" /> : <Menu className="w-3.5 h-3.5" />}
+              {isMenuOpen ? <X className="w-3.5 h-3.5 text-[#EA832B]" /> : <Menu className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
@@ -153,11 +179,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               onClick={() => setIsMenuOpen(false)}
               className={`p-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-2.5 transition-all ${
                 isDark
-                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#FF5500] hover:text-white'
-                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#FF5500] hover:bg-[#e8e1d3]'
+                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#EA832B] hover:text-white'
+                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#EA832B] hover:bg-[#e8e1d3]'
               }`}
             >
-              <Home className="w-4 h-4 text-[#FF5500]" />
+              <Home className="w-4 h-4 text-[#EA832B]" />
               <span>Home</span>
             </Link>
 
@@ -165,11 +191,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               onClick={() => scrollToSection('projects')}
               className={`p-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-2.5 transition-all text-left ${
                 isDark
-                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#FF5500] hover:text-white'
-                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#FF5500] hover:bg-[#e8e1d3]'
+                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#EA832B] hover:text-white'
+                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#EA832B] hover:bg-[#e8e1d3]'
               }`}
             >
-              <Wrench className="w-4 h-4 text-[#FF5500]" />
+              <Wrench className="w-4 h-4 text-[#EA832B]" />
               <span>Web Utilities</span>
             </button>
 
@@ -177,11 +203,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               onClick={() => scrollToSection('writing')}
               className={`p-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-2.5 transition-all text-left ${
                 isDark
-                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#FF5500] hover:text-white'
-                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#FF5500] hover:bg-[#e8e1d3]'
+                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-[#EA832B] hover:text-white'
+                  : 'bg-[#f4efe6] border-[#d8cfbe] hover:border-[#EA832B] hover:bg-[#e8e1d3]'
               }`}
             >
-              <PenLine className="w-4 h-4 text-[#FF5500]" />
+              <PenLine className="w-4 h-4 text-[#EA832B]" />
               <span>Writing</span>
             </button>
           </div>

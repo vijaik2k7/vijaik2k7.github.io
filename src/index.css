@@ -85,7 +85,30 @@
 }
 
 .markdown-content.article h2 {
-  margin-top: 0.5rem;
+  margin-top: 2rem;
+}
+
+.markdown-content.article h2:first-child {
+  margin-top: 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.dark .markdown-content strong {
+  color: #ffffff;
+}
+
+.markdown-content a {
+  color: #EA832B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-content a:hover {
+  color: #D6721C;
 }
 
 .markdown-content hr {

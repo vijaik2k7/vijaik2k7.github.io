@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
 
   return (
     <footer
-      className={`border-t px-4 py-6 sm:px-8 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono transition-colors ${
+      className={`w-full border-t px-4 py-6 sm:px-8 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono transition-colors ${
         isDark ? 'border-zinc-800/60 text-zinc-500' : 'border-[#d8cfbe] text-stone-600'
       }`}
     >

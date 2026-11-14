@@ -28,11 +28,11 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
               to={`/writing/${post.slug}`}
               className={`block border rounded-2xl p-5 transition-all duration-200 group hover:-translate-y-0.5 ${
                 isDark
-                  ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#FF5500]/50'
-                  : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#FF5500] shadow-sm'
+                  ? 'bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#EA832B]/50'
+                  : 'bg-[#f5f0e6] hover:bg-[#eae3d5] border-[#d8cfbe] hover:border-[#EA832B] shadow-sm'
               }`}
             >
-              <h3 className={`font-serif font-bold text-lg leading-snug mb-2 group-hover:text-[#FF5500] transition-colors ${
+              <h3 className={`font-serif font-bold text-lg leading-snug mb-2 group-hover:text-[#EA832B] transition-colors ${
                 isDark ? 'text-white' : 'text-stone-900'
               }`}>
                 {post.title}

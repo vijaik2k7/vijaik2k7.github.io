@@ -28,11 +28,11 @@ export const PostPage: React.FC<PostPageProps> = ({ theme }) => {
       to="/"
       className={`inline-flex items-center gap-2 text-xs font-mono font-semibold px-3.5 py-2 rounded-xl border transition-all group ${
         isDark
-          ? 'bg-zinc-900/60 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-white'
-          : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] text-stone-600 hover:text-stone-900 shadow-sm'
+          ? 'bg-zinc-900/60 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+          : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
       }`}
     >
-      <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+      <ArrowLeft className="w-3.5 h-3.5 text-[#EA832B] group-hover:-translate-x-0.5 transition-transform" />
       <span>Home</span>
     </Link>
   );
@@ -47,7 +47,7 @@ export const PostPage: React.FC<PostPageProps> = ({ theme }) => {
   }
 
   return (
-    <article className="px-4 sm:px-8 py-10 sm:py-14 max-w-2xl mx-auto animate-fade-in">
+    <article className="px-4 sm:px-8 py-10 sm:py-14 max-w-3xl mx-auto animate-fade-in">
       <div className="mb-10">{backLink}</div>
 
       <h1 className={`text-3xl sm:text-4xl font-serif font-bold tracking-tight leading-tight mb-4 ${

@@ -28,9 +28,9 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
         {/* Bio Content */}
         <div className="flex-1 text-center md:text-left">
           <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium mb-3 border ${
-            isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-400' : 'bg-[#e8e2d4] border-[#d8cfbe] text-stone-700'
+            isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-400' : 'bg-[#f4efe6] border-[#d8cfbe] text-stone-700'
           }`}>
-            <MapPin className="w-3.5 h-3.5 text-[#D97757]" />
+            <MapPin className="w-3.5 h-3.5 text-[#EA832B]" />
             <span>California, USA</span>
           </div>
 
@@ -54,8 +54,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               rel="noopener noreferrer"
               className={`p-2.5 rounded-xl border transition-all ${
                 isDark
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
-                  : 'bg-[#e4ddd0] hover:bg-[#d8cebc] border-[#c8bca8] text-stone-700 hover:text-stone-900 shadow-sm'
+                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+                  : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
               }`}
               title="LinkedIn"
               aria-label="LinkedIn"
@@ -69,8 +69,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               rel="noopener noreferrer"
               className={`p-2.5 rounded-xl border transition-all ${
                 isDark
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
-                  : 'bg-[#e4ddd0] hover:bg-[#d8cebc] border-[#c8bca8] text-stone-700 hover:text-stone-900 shadow-sm'
+                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+                  : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
               }`}
               title="X (@vijairangan)"
               aria-label="X (@vijairangan)"
@@ -84,8 +84,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               rel="noopener noreferrer"
               className={`p-2.5 rounded-xl border transition-all ${
                 isDark
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
-                  : 'bg-[#e4ddd0] hover:bg-[#d8cebc] border-[#c8bca8] text-stone-700 hover:text-stone-900 shadow-sm'
+                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+                  : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
               }`}
               title="Instagram"
               aria-label="Instagram"
@@ -99,8 +99,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               rel="noopener noreferrer"
               className={`p-2.5 rounded-xl border transition-all ${
                 isDark
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
-                  : 'bg-[#e4ddd0] hover:bg-[#d8cebc] border-[#c8bca8] text-stone-700 hover:text-stone-900 shadow-sm'
+                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+                  : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
               }`}
               title="GitHub"
               aria-label="GitHub"
@@ -112,8 +112,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               href="mailto:vijai.kasthurirangan@gmail.com"
               className={`p-2.5 rounded-xl border transition-all ${
                 isDark
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
-                  : 'bg-[#e4ddd0] hover:bg-[#d8cebc] border-[#c8bca8] text-stone-700 hover:text-stone-900 shadow-sm'
+                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
+                  : 'bg-[#f4efe6] hover:bg-[#e4ddd0] border-[#d8cfbe] hover:border-[#EA832B] text-stone-700 hover:text-stone-900 shadow-sm'
               }`}
               title="Email"
               aria-label="Email"
