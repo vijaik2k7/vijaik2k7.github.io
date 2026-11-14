@@ -22,17 +22,18 @@ describe('App Profile Component', () => {
     expect(screen.getAllByText('Web Utilities').length).toBeGreaterThan(0);
   });
 
-  it('renders Writing section with the essay', () => {
+  it('renders Writing section with the essays', () => {
     render(
       <MemoryRouter>
         <App />
       </MemoryRouter>
     );
     expect(screen.getAllByText('Writing').length).toBeGreaterThan(0);
+    expect(screen.getByText(/Beyond the Prompt: Reclaiming Cognitive Mastery/)).toBeTruthy();
     expect(screen.getByText(/The Thermodynamic Imperative/)).toBeTruthy();
   });
 
-  it('renders the essay page', () => {
+  it('renders the Thermodynamic Imperative essay page', () => {
     render(
       <MemoryRouter initialEntries={['/writing/thermodynamic-imperative']}>
         <App />
@@ -40,5 +41,16 @@ describe('App Profile Component', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: /The Thermodynamic Imperative/ })).toBeTruthy();
     expect(screen.getByText(/most accomplished instruments/)).toBeTruthy();
+  });
+
+  it('renders the Beyond the Prompt essay page', () => {
+    render(
+      <MemoryRouter initialEntries={['/writing/beyond-the-prompt']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /Beyond the Prompt/ })).toBeTruthy();
+    expect(screen.getByText(/The Biological Paradox of Expertise/)).toBeTruthy();
+    expect(screen.getByText(/Operationalising the Four Pillars of Future Capability/)).toBeTruthy();
   });
 });
