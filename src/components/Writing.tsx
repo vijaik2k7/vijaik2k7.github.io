@@ -24,7 +24,7 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
             isDark ? 'text-white' : 'text-stone-900'
           }`}
         >
-          Writing
+          Writings (with AI)
         </h2>
         <p className={`text-xs sm:text-sm font-mono mt-1 ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
           Essays on AI, systems, and human judgment.

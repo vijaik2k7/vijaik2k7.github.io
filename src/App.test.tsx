@@ -28,7 +28,7 @@ describe('App Profile Component', () => {
         <App />
       </MemoryRouter>
     );
-    expect(screen.getAllByText('Writing').length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { level: 2, name: /Writings \(with AI\)/ })).toBeTruthy();
     expect(screen.getByText(/Beyond the Prompt: Reclaiming Cognitive Mastery/)).toBeTruthy();
     expect(screen.getByText(/The Thermodynamic Imperative/)).toBeTruthy();
   });
