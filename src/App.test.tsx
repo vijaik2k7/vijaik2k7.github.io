@@ -29,7 +29,7 @@ describe('App Profile Component', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('heading', { level: 2, name: /Writings \(with AI\)/ })).toBeTruthy();
-    expect(screen.getByText(/Beyond the Prompt: Reclaiming Cognitive Mastery/)).toBeTruthy();
+    expect(screen.getByText(/Beyond the Prompt: Training Judgment When First Drafts Are Free/)).toBeTruthy();
     expect(screen.getByText(/The Thermodynamic Imperative/)).toBeTruthy();
   });
 
@@ -40,7 +40,7 @@ describe('App Profile Component', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /The Thermodynamic Imperative/ })).toBeTruthy();
-    expect(screen.getByText(/most accomplished instruments/)).toBeTruthy();
+    expect(screen.getByText(/how the universe spends its free energy/)).toBeTruthy();
   });
 
   it('renders the Beyond the Prompt essay page', () => {
@@ -50,7 +50,7 @@ describe('App Profile Component', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /Beyond the Prompt/ })).toBeTruthy();
-    expect(screen.getByText(/The Biological Paradox of Expertise/)).toBeTruthy();
-    expect(screen.getByText(/Operationalising the Four Pillars of Future Capability/)).toBeTruthy();
+    expect(screen.getByText(/The Paradox of Skipping the Reps/)).toBeTruthy();
+    expect(screen.getByText(/Four Changes Worth Making/)).toBeTruthy();
   });
 });
