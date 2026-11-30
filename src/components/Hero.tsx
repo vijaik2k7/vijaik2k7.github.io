@@ -58,7 +58,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               isDark ? 'text-zinc-300' : 'text-stone-700'
             }`}
           >
-            Data Scientist who likes building simple utilities and still gets his dopamine from the IKEA effect.
+            Data scientist building small utilities. Still a sucker for the IKEA effect.
           </p>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
