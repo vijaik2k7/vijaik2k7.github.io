@@ -22,6 +22,17 @@ describe('App Profile Component', () => {
     expect(screen.getAllByText('Web Utilities').length).toBeGreaterThan(0);
   });
 
+  it('renders Projects section with GitHub repo widgets', () => {
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 2, name: 'Projects' })).toBeTruthy();
+    expect(screen.getByText('OSViewr')).toBeTruthy();
+    expect(screen.getByText('DeepSeek R1 Chat')).toBeTruthy();
+  });
+
   it('renders Writing section with the essays', () => {
     render(
       <MemoryRouter>

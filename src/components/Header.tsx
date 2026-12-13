@@ -76,6 +76,14 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
           <button
             type="button"
+            onClick={() => scrollToSection('github-projects')}
+            className={navLinkClass(false)}
+          >
+            Projects
+          </button>
+
+          <button
+            type="button"
             onClick={() => scrollToSection('projects')}
             className={navLinkClass(false)}
           >
