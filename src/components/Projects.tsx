@@ -138,7 +138,7 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
               </div>
 
               <h3
-                className={`font-serif font-semibold text-lg sm:text-xl leading-snug mb-1.5 group-hover:text-[#EA832B] transition-colors ${
+                className={`font-display font-semibold text-base sm:text-lg leading-snug mb-1.5 group-hover:text-[#EA832B] transition-colors ${
                   isDark ? 'text-white' : 'text-stone-900'
                 }`}
               >

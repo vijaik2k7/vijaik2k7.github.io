@@ -19,7 +19,7 @@
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 700;
   color: #EA832B;
   margin-top: 1.75rem;
@@ -88,8 +88,8 @@
 
 /* Long-form article */
 .markdown-content.article {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.125rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
 }
 
 .markdown-content.article p,
@@ -99,8 +99,8 @@
 
 .markdown-content.article h2,
 .markdown-content.article h3 {
-  font-family: 'Newsreader', Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .markdown-content.article h2 {
