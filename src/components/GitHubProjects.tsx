@@ -250,7 +250,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({ theme }) => {
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <h3
-                  className={`font-serif font-semibold text-base sm:text-[17px] leading-snug truncate group-hover:text-[#EA832B] transition-colors ${
+                  className={`font-display font-semibold text-sm sm:text-[15px] leading-snug truncate group-hover:text-[#EA832B] transition-colors ${
                     isDark ? 'text-white' : 'text-stone-900'
                   }`}
                 >
