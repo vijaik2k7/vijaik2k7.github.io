@@ -4,6 +4,7 @@ import { ThemeMode } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
+import { GitHubProjects } from './components/GitHubProjects';
 import { Writing } from './components/Writing';
 import { PostPage } from './components/PostPage';
 import { Footer } from './components/Footer';
@@ -15,6 +16,7 @@ function HomePage({ theme }: { theme: ThemeMode }) {
     <>
       <Hero theme={theme} />
       <Writing theme={theme} />
+      <GitHubProjects theme={theme} />
       <Projects theme={theme} />
     </>
   );
