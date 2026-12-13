@@ -6,15 +6,7 @@ interface GitHubProjectsProps {
   theme: ThemeMode;
 }
 
-type WidgetGlyph =
-  | 'orbit'
-  | 'terminal'
-  | 'video'
-  | 'ocr'
-  | 'pipeline'
-  | 'sequence'
-  | 'sensor'
-  | 'clusters';
+type WidgetGlyph = 'orbit' | 'terminal' | 'video' | 'ocr';
 
 interface RepoWidget {
   id: string;
@@ -26,7 +18,14 @@ interface RepoWidget {
   glyph: WidgetGlyph;
 }
 
-const REPO_WIDGETS: RepoWidget[] = [
+interface ArchiveRepo {
+  id: string;
+  name: string;
+  repoUrl: string;
+  year: string;
+}
+
+const FEATURED_WIDGETS: RepoWidget[] = [
   {
     id: 'osviewr',
     name: 'OSViewr',
@@ -48,7 +47,7 @@ const REPO_WIDGETS: RepoWidget[] = [
   {
     id: 'genai-text-videos',
     name: 'GenAI Lecture Videos',
-    oneLiner: 'Notebook pipeline that turns text topics into narrated lecture videos.',
+    oneLiner: 'Gemini + Cloud TTS + MoviePy pipeline turning articles into narrated lecture videos.',
     repoUrl: 'https://github.com/vijaik2k7/genai-text-videos',
     language: 'Jupyter',
     year: '2024',
@@ -57,47 +56,38 @@ const REPO_WIDGETS: RepoWidget[] = [
   {
     id: 'google-vision-handwriting',
     name: 'Vision OCR Benchmark',
-    oneLiner: 'Testing Cloud Vision OCR across clean, cursive, and smudged handwriting.',
+    oneLiner: 'Evaluating Cloud Vision OCR across clean, cursive, and smudged handwriting.',
     repoUrl: 'https://github.com/vijaik2k7/google_vision_handwriting_test',
     language: 'Python',
     year: '2020',
     glyph: 'ocr',
   },
+];
+
+const ARCHIVE_REPOS: ArchiveRepo[] = [
   {
     id: 'custom-transformer-estimator',
     name: 'Custom Sklearn Estimator',
-    oneLiner: 'Custom scikit-learn transformers and estimators served through a Flask API.',
     repoUrl: 'https://github.com/vijaik2k7/custom_transformer_estimator',
-    language: 'Jupyter',
     year: '2019',
-    glyph: 'pipeline',
   },
   {
     id: 'lstm-email-generation',
     name: 'LSTM Email Generator',
-    oneLiner: 'Seq2seq LSTM tutorial contrasting RNNs vs. LSTMs for conversational text.',
     repoUrl: 'https://github.com/vijaik2k7/lstm_for_email_text_generation',
-    language: 'Jupyter',
     year: '2019',
-    glyph: 'sequence',
   },
   {
     id: 'activity-user-lstm',
     name: 'Activity User ID (LSTM)',
-    oneLiner: 'Identifying walkers from accelerometer streams with a TensorFlow RNN-LSTM.',
     repoUrl: 'https://github.com/vijaik2k7/tf-predict-user-from-activity-lstm',
-    language: 'Jupyter',
     year: '2018',
-    glyph: 'sensor',
   },
   {
     id: 'gower-tsne',
     name: 'Gower + t-SNE Clustering',
-    oneLiner: 'Clustering mixed numeric and categorical data with Gower distance and t-SNE.',
     repoUrl: 'https://github.com/vijaik2k7/gower-tSNE',
-    language: 'R / HTML',
     year: '2017',
-    glyph: 'clusters',
   },
 ];
 
@@ -141,46 +131,6 @@ function AnimatedGlyph({ glyph, isDark }: { glyph: WidgetGlyph; isDark: boolean 
           <line x1="6" y1="6.5" x2="18" y2="6.5" stroke={accent} strokeWidth="1.8" strokeLinecap="round" className="widget-anim-scan" />
         </svg>
       );
-    case 'pipeline':
-      return (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
-          <path d="M6.5 12H17.5" stroke={accent} strokeWidth="1.7" strokeLinecap="round" className="widget-anim-flow" />
-          <circle cx="5" cy="12" r="2.5" stroke={strokeMuted} strokeWidth="1.5" fill={isDark ? '#18181b' : '#f5f0e6'} />
-          <circle cx="12" cy="12" r="2.5" stroke={accent} strokeWidth="1.5" fill={isDark ? '#18181b' : '#f5f0e6'} />
-          <circle cx="19" cy="12" r="2.5" stroke={strokeMuted} strokeWidth="1.5" fill={isDark ? '#18181b' : '#f5f0e6'} />
-        </svg>
-      );
-    case 'sequence':
-      return (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
-          <path d="M7.5 12h2M14.5 12h2" stroke={strokeMuted} strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="5" cy="12" r="2.3" fill={accent} className="widget-anim-dot-1" />
-          <circle cx="12" cy="12" r="2.3" fill={accent} className="widget-anim-dot-2" />
-          <circle cx="19" cy="12" r="2.3" fill={accent} className="widget-anim-dot-3" />
-        </svg>
-      );
-    case 'sensor':
-      return (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
-          <path d="M2.5 13h4l2.2-6 3.1 11 2.5-7 2.2 2h5" stroke={strokeMuted} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" opacity="0.35" />
-          <path d="M2.5 13h4l2.2-6 3.1 11 2.5-7 2.2 2h5" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="widget-anim-ecg" />
-        </svg>
-      );
-    case 'clusters':
-      return (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
-          <g className="widget-anim-drift-a">
-            <circle cx="7" cy="8" r="2" fill={accent} />
-            <circle cx="10.5" cy="6.5" r="1.4" fill={accent} opacity="0.7" />
-            <circle cx="8" cy="11.5" r="1.4" fill={accent} opacity="0.85" />
-          </g>
-          <g className="widget-anim-drift-b">
-            <circle cx="16.5" cy="15.5" r="2" fill={strokeMuted} />
-            <circle cx="13.5" cy="17.5" r="1.4" fill={strokeMuted} opacity="0.75" />
-            <circle cx="18" cy="12.2" r="1.4" fill={accent} opacity="0.8" />
-          </g>
-        </svg>
-      );
   }
 }
 
@@ -190,14 +140,14 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({ theme }) => {
   return (
     <section
       id="github-projects"
-      className={`py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
+      className={`scroll-mt-16 py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
         isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
       }`}
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
         <div>
           <h2
-            className={`text-2xl sm:text-3xl font-serif font-semibold tracking-tight ${
+            className={`text-2xl sm:text-3xl font-display font-bold tracking-tight ${
               isDark ? 'text-white' : 'text-stone-900'
             }`}
           >
@@ -225,7 +175,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({ theme }) => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        {REPO_WIDGETS.map((repo) => (
+        {FEATURED_WIDGETS.map((repo) => (
           <a
             key={repo.id}
             href={repo.repoUrl}
@@ -287,6 +237,28 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({ theme }) => {
                 </span>
               </div>
             </div>
+          </a>
+        ))}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className={`text-[11px] font-mono mr-1 ${isDark ? 'text-zinc-500' : 'text-stone-500'}`}>
+          Earlier ML notebooks:
+        </span>
+        {ARCHIVE_REPOS.map((repo) => (
+          <a
+            key={repo.id}
+            href={repo.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full border transition-colors ${
+              isDark
+                ? 'bg-[#121215] border-zinc-800 text-zinc-400 hover:text-white hover:border-[#EA832B]/50'
+                : 'bg-[#f5f0e6] border-[#d8cfbe] text-stone-700 hover:text-stone-900 hover:border-[#EA832B]'
+            }`}
+          >
+            <span>{repo.name}</span>
+            <span className={isDark ? 'text-zinc-600' : 'text-stone-400'}>{repo.year}</span>
           </a>
         ))}
       </div>

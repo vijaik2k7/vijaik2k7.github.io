@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
             }`}
           >
             <img
-              src="./profile.png"
+              src="/profile.png"
               alt="Vijai Rangan"
               className="w-full h-full object-cover"
             />
