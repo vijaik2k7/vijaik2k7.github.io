@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { marked } from 'marked';
 import { ArrowLeft, ArrowRight, Check, Link2 } from 'lucide-react';
 import { ThemeMode } from '../types';
@@ -11,6 +11,7 @@ interface PostPageProps {
 
 export const PostPage: React.FC<PostPageProps> = ({ theme }) => {
   const isDark = theme === 'dark';
+  const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
   const postIndex = posts.findIndex((p) => p.slug === slug);
   const post = postIndex >= 0 ? posts[postIndex] : undefined;
@@ -61,9 +62,17 @@ export const PostPage: React.FC<PostPageProps> = ({ theme }) => {
     }
   };
 
+  const handleBackToWriting = () => {
+    navigate('/');
+    setTimeout(() => {
+      document.getElementById('writing')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+
   const backLink = (
-    <Link
-      to="/"
+    <button
+      type="button"
+      onClick={handleBackToWriting}
       className={`inline-flex items-center gap-2 text-xs font-mono font-semibold px-3.5 py-2 rounded-xl border transition-all group ${
         isDark
           ? 'bg-zinc-900/60 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
@@ -72,7 +81,7 @@ export const PostPage: React.FC<PostPageProps> = ({ theme }) => {
     >
       <ArrowLeft className="w-3.5 h-3.5 text-[#EA832B] group-hover:-translate-x-0.5 transition-transform" />
       <span>All Writing</span>
-    </Link>
+    </button>
   );
 
   if (!post) {

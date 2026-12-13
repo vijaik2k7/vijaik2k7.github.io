@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
       }`}
     >
       <div className="flex items-center gap-2 text-center sm:text-left">
-        <span>Vijai Rangan • Built with React &amp; Tailwind</span>
+        <span>© 2026 Vijai Rangan</span>
       </div>
 
       <div className="flex items-center gap-2.5">

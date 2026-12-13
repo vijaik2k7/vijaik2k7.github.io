@@ -54,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       <div className="max-w-4xl mx-auto px-4 py-3 sm:px-8 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 group shrink-0">
           <div className="w-7 h-7 rounded-full overflow-hidden border border-[#EA832B]/40 shadow-sm group-hover:border-[#EA832B] transition-colors shrink-0">
-            <img src="./profile.png" alt="Vijai Rangan" className="w-full h-full object-cover" />
+            <img src="/profile.png" alt="Vijai Rangan" className="w-full h-full object-cover" />
           </div>
           <span
             className={`font-serif font-semibold text-base sm:text-lg tracking-tight group-hover:text-[#EA832B] transition-colors ${

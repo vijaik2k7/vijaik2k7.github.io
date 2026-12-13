@@ -51,7 +51,7 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
   return (
     <section
       id="writing"
-      className={`py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
+      className={`scroll-mt-16 py-10 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto border-t ${
         isDark ? 'border-zinc-800/60' : 'border-[#d8cfbe]'
       }`}
     >
@@ -61,10 +61,10 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
             isDark ? 'text-white' : 'text-stone-900'
           }`}
         >
-          Writings (with AI)
+          Writing
         </h2>
         <p className={`text-xs sm:text-sm font-mono mt-1 ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-          Essays on AI, systems, and human judgment.
+          Essays on AI, systems, and human judgment — drafted with AI, edited by hand.
         </p>
       </div>
 
