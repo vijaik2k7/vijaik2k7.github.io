@@ -24,9 +24,9 @@ export const posts: Post[] = [
     slug: 'thermodynamic-imperative',
     title: 'The Thermodynamic Imperative: How Entropy Drives Matter Toward Life',
     summary:
-      'Why ordered structure speeds up entropy production, from hydrogen fusion in stars to kinetic trapping, fluctuation theorems, and self-replicating cells.',
+      'Why order is often the fastest way to spread energy out—tracing one continuous thread from whirlpools and stars to kinetic traps, molecular ratchets, and living cells.',
     date: 'November 10, 2026',
-    minutes: 6,
+    minutes: 4,
     body: thermodynamicImperative,
   },
 ];
