@@ -64,4 +64,37 @@ describe('App Profile Component', () => {
     expect(screen.getByText(/The Paradox of Skipping the Reps/)).toBeTruthy();
     expect(screen.getByText(/Four Changes Worth Making/)).toBeTruthy();
   });
+
+  it('renders The AUC Trap interactive simulation page', () => {
+    render(
+      <MemoryRouter initialEntries={['/projects/auc-trap']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /The AUC Trap/ })).toBeTruthy();
+    expect(screen.getByText(/Reliability Diagram \(10 Deciles\)/)).toBeTruthy();
+    expect(screen.getByText(/Why AUC Never Notices When You Break Bidding/)).toBeTruthy();
+  });
+});
+
+describe('AUC Trap simulation math', () => {
+  it('keeps ROC-AUC invariant under 10x downsampling while net profit drops and recovers with prior fix', async () => {
+    const { DEFAULT_DATASET, BASELINE_PARAMS, evaluateSimulation } = await import('./auc-trap/simulation');
+    const base = evaluateSimulation(DEFAULT_DATASET, BASELINE_PARAMS);
+    const downsampled = evaluateSimulation(DEFAULT_DATASET, {
+      ...BASELINE_PARAMS,
+      downsampleFactor: 10,
+      applyPriorCorrection: false,
+    });
+    const fixed = evaluateSimulation(DEFAULT_DATASET, {
+      ...BASELINE_PARAMS,
+      downsampleFactor: 10,
+      applyPriorCorrection: true,
+    });
+
+    expect(downsampled.rocAuc).toBeCloseTo(base.rocAuc, 5);
+    expect(downsampled.netProfit).toBeLessThan(0);
+    expect(base.netProfit).toBeGreaterThan(0);
+    expect(fixed.netProfit).toBeCloseTo(base.netProfit, 5);
+  });
 });

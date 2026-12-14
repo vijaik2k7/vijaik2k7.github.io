@@ -10,6 +10,7 @@ import { PostPage } from './components/PostPage';
 import { Footer } from './components/Footer';
 import { KineticRoutinePage } from './components/KineticRoutinePage';
 import { FoodAnalyzerPage } from './food-analyzer/FoodAnalyzerPage';
+import { AucTrapPage } from './auc-trap/AucTrapPage';
 
 function HomePage({ theme }: { theme: ThemeMode }) {
   return (
@@ -72,6 +73,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage theme={theme} />} />
           <Route path="/food-analyzer" element={<FoodAnalyzerPage theme={theme} />} />
+          <Route path="/projects/auc-trap" element={<AucTrapPage theme={theme} />} />
           <Route path="/writing/:slug" element={<PostPage theme={theme} />} />
           <Route path="/kinetic-routine/*" element={<KineticRoutinePage />} />
         </Routes>
