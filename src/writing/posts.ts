@@ -17,7 +17,7 @@ export const posts: Post[] = [
     summary:
       'When AI makes first drafts free, expertise still takes friction. Four concrete ways universities and companies can train real judgment instead of fluent novices.',
     date: 'November 12, 2026',
-    minutes: 5,
+    minutes: 4,
     body: beyondThePrompt,
   },
   {
