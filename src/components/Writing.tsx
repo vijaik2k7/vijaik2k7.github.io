@@ -8,11 +8,52 @@ interface WritingProps {
   theme: ThemeMode;
 }
 
-function EssayGlyph({ slug, isDark }: { slug: string; isDark: boolean }) {
+interface WritingEntry {
+  key: string;
+  to: string;
+  title: string;
+  summary: string;
+  date: string;
+  minutes: number;
+  badge?: string;
+  glyph: 'calibration' | 'thermo' | 'prompt';
+}
+
+const INTERACTIVE_WRITINGS: WritingEntry[] = [
+  {
+    key: 'auc-trap',
+    to: '/projects/auc-trap',
+    title: 'The AUC Trap: Calibration vs. Ranking in Ads Bidding',
+    summary:
+      'Interactive ads-bidding simulator and write-up showing why ROC-AUC stays frozen while negative downsampling and miscalibration quietly destroy auction profit.',
+    date: 'December 13, 2026',
+    minutes: 4,
+    badge: 'Interactive',
+    glyph: 'calibration',
+  },
+];
+
+function EssayGlyph({ glyph, isDark }: { glyph: WritingEntry['glyph']; isDark: boolean }) {
   const strokeMuted = isDark ? '#71717a' : '#78716c';
   const accent = '#EA832B';
 
-  if (slug === 'thermodynamic-imperative') {
+  if (glyph === 'calibration') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+        <path d="M4 20L20 4" stroke={strokeMuted} strokeWidth="1.3" strokeDasharray="2.5 2.5" opacity="0.65" />
+        <path
+          d="M4 20Q13 18.5 20 4"
+          stroke={accent}
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          className="widget-anim-ecg"
+        />
+        <circle cx="13.5" cy="14" r="2" fill={accent} className="widget-anim-dot-2" />
+      </svg>
+    );
+  }
+
+  if (glyph === 'thermo') {
     return (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
         <path
@@ -34,7 +75,6 @@ function EssayGlyph({ slug, isDark }: { slug: string; isDark: boolean }) {
     );
   }
 
-  // Default / beyond-the-prompt: animated signal/judgment focus bars
   return (
     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="3" stroke={strokeMuted} strokeWidth="1.5" />
@@ -47,6 +87,19 @@ function EssayGlyph({ slug, isDark }: { slug: string; isDark: boolean }) {
 
 export const Writing: React.FC<WritingProps> = ({ theme }) => {
   const isDark = theme === 'dark';
+
+  const entries: WritingEntry[] = [
+    ...INTERACTIVE_WRITINGS,
+    ...posts.map((post) => ({
+      key: post.slug,
+      to: `/writing/${post.slug}`,
+      title: post.title,
+      summary: post.summary,
+      date: post.date,
+      minutes: post.minutes,
+      glyph: (post.slug === 'thermodynamic-imperative' ? 'thermo' : 'prompt') as WritingEntry['glyph'],
+    })),
+  ];
 
   return (
     <section
@@ -64,15 +117,15 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
           Writing
         </h2>
         <p className={`text-xs sm:text-sm font-mono mt-1 ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-          Essays on AI, systems, and human judgment — drafted with AI, edited by hand.
+          Interactive explainers and essays on ML, systems, and human judgment.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3.5">
-        {posts.map((post) => (
+        {entries.map((entry) => (
           <Link
-            key={post.slug}
-            to={`/writing/${post.slug}`}
+            key={entry.key}
+            to={entry.to}
             className={`project-widget group flex items-start gap-4 rounded-2xl border p-4 sm:p-5 text-left focus:outline-none ${
               isDark
                 ? 'project-widget-dark bg-[#121215] hover:bg-[#18181c] border-zinc-800 hover:border-[#EA832B]/60'
@@ -86,7 +139,7 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
                   : 'bg-[#e8e2d4] border-[#d8cfbe] group-hover:border-[#EA832B]/50'
               }`}
             >
-              <EssayGlyph slug={post.slug} isDark={isDark} />
+              <EssayGlyph glyph={entry.glyph} isDark={isDark} />
             </div>
 
             <div className="min-w-0 flex-1">
@@ -96,7 +149,7 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
                     isDark ? 'text-white' : 'text-stone-900'
                   }`}
                 >
-                  {post.title}
+                  {entry.title}
                 </h3>
                 <ArrowUpRight
                   className={`w-4 h-4 shrink-0 mt-1 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#EA832B] ${
@@ -110,10 +163,22 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
                   isDark ? 'text-zinc-400' : 'text-stone-700'
                 }`}
               >
-                {post.summary}
+                {entry.summary}
               </p>
 
-              <div className="flex items-center gap-2 mt-3">
+              <div className="flex flex-wrap items-center gap-2 mt-3">
+                {entry.badge && (
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full border ${
+                      isDark
+                        ? 'bg-[#EA832B]/15 border-[#EA832B]/40 text-[#EA832B]'
+                        : 'bg-[#EA832B]/15 border-[#EA832B]/40 text-[#D6721C]'
+                    }`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EA832B]" />
+                    {entry.badge}
+                  </span>
+                )}
                 <span
                   className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full border ${
                     isDark
@@ -121,11 +186,11 @@ export const Writing: React.FC<WritingProps> = ({ theme }) => {
                       : 'bg-[#e8e2d4]/80 border-[#d8cfbe] text-stone-700'
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EA832B]" />
-                  {post.minutes} min read
+                  {!entry.badge && <span className="w-1.5 h-1.5 rounded-full bg-[#EA832B]" />}
+                  {entry.minutes} min read
                 </span>
                 <span className={`text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-stone-500'}`}>
-                  {post.date}
+                  {entry.date}
                 </span>
               </div>
             </div>

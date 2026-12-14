@@ -86,11 +86,15 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
 
   const isCalibrated = Math.abs(metrics.calibrationRatio - 1) <= 0.12 && metrics.ece <= 0.018;
 
-  const handleBackToProjects = () => {
+  const handleBackToWriting = () => {
     navigate('/');
     setTimeout(() => {
-      document.getElementById('github-projects')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('writing')?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
+  };
+
+  const handleJumpToWriteup = () => {
+    document.getElementById('auc-writeup')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleCopyLink = async () => {
@@ -130,7 +134,7 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <button
           type="button"
-          onClick={handleBackToProjects}
+          onClick={handleBackToWriting}
           className={`inline-flex items-center gap-2 text-xs font-mono font-semibold px-3.5 py-2 rounded-xl border transition-all group ${
             isDark
               ? 'bg-zinc-900/60 hover:bg-zinc-800 border-zinc-800 hover:border-[#EA832B]/50 text-zinc-300 hover:text-white'
@@ -138,7 +142,7 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
           }`}
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#EA832B] group-hover:-translate-x-0.5 transition-transform" />
-          <span>All Projects</span>
+          <span>All Writing</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -153,7 +157,7 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
             }`}
           >
             <Github className="w-3.5 h-3.5" />
-            <span>Source</span>
+            <span>GitHub Repo</span>
           </a>
 
           <button
@@ -197,6 +201,15 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
           <span className={`text-xs font-mono ${isDark ? 'text-zinc-500' : 'text-stone-500'}`}>
             Ads &amp; ML Systems • 4 min read
           </span>
+          <button
+            type="button"
+            onClick={handleJumpToWriteup}
+            className={`text-xs font-mono underline underline-offset-4 transition-colors ${
+              isDark ? 'text-[#EA832B] hover:text-amber-400' : 'text-[#D6721C] hover:text-[#EA832B]'
+            }`}
+          >
+            Jump to write-up ↓
+          </button>
         </div>
 
         <h1
@@ -741,7 +754,10 @@ export const AucTrapPage: React.FC<AucTrapPageProps> = ({ theme }) => {
       </section>
 
       {/* Write-Up Section */}
-      <div className={`markdown-content article ${isDark ? 'text-zinc-300' : 'text-stone-800'}`}>
+      <div
+        id="auc-writeup"
+        className={`scroll-mt-20 markdown-content article ${isDark ? 'text-zinc-300' : 'text-stone-800'}`}
+      >
         <h2>Why AUC Never Notices When You Break Bidding</h2>
         <p>
           If you train a click-through-rate (pCTR) or conversion-rate (pCVR) model, ROC-AUC is usually the first number
