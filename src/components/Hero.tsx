@@ -35,6 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
         <div className="flex-1 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-2">
             <h1
+              id="hero-heading"
               className={`text-3xl sm:text-4xl font-serif font-bold tracking-tight ${
                 isDark ? 'text-white' : 'text-stone-900'
               }`}

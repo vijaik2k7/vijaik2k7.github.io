@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 
@@ -11,6 +11,45 @@ describe('App Profile Component', () => {
       </MemoryRouter>
     );
     expect(screen.getAllByText('Vijai Rangan').length).toBeGreaterThan(0);
+  });
+
+  it('hides the header brand at the top of the home page and reveals it on scroll', () => {
+    Object.defineProperty(window, 'scrollY', { value: 0, writable: true, configurable: true });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    const headerBrand = document.querySelector('header a[href="/"]');
+    expect(headerBrand).toBeTruthy();
+    expect(headerBrand?.getAttribute('aria-hidden')).toBe('true');
+    expect(headerBrand?.className).toContain('opacity-0');
+
+    Object.defineProperty(window, 'scrollY', { value: 200, writable: true, configurable: true });
+    fireEvent.scroll(window);
+
+    expect(headerBrand?.getAttribute('aria-hidden')).toBe('false');
+    expect(headerBrand?.className).toContain('opacity-100');
+
+    Object.defineProperty(window, 'scrollY', { value: 0, writable: true, configurable: true });
+    fireEvent.scroll(window);
+
+    expect(headerBrand?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('shows the header brand immediately on subpages', () => {
+    Object.defineProperty(window, 'scrollY', { value: 0, writable: true, configurable: true });
+    render(
+      <MemoryRouter initialEntries={['/writing/thermodynamic-imperative']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    const headerBrand = document.querySelector('header a[href="/"]');
+    expect(headerBrand).toBeTruthy();
+    expect(headerBrand?.getAttribute('aria-hidden')).toBe('false');
+    expect(headerBrand?.className).toContain('opacity-100');
   });
 
   it('renders Web Utilities section', () => {

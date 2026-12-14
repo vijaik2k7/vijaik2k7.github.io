@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon } from 'lucide-react';
 import { ThemeMode } from '../types';
@@ -14,6 +14,43 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
   const isWriting = location.pathname.startsWith('/writing');
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    if (!isHomePage) {
+      setScrolledPastHero(true);
+      return;
+    }
+
+    const updateVisibility = () => {
+      if (window.scrollY <= 0) {
+        setScrolledPastHero(false);
+        return;
+      }
+
+      const heroHeading = document.getElementById('hero-heading');
+      if (heroHeading) {
+        const rect = heroHeading.getBoundingClientRect();
+        if (rect.height > 0) {
+          setScrolledPastHero(rect.bottom <= 64);
+          return;
+        }
+      }
+
+      setScrolledPastHero(window.scrollY > 100);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+    };
+  }, [isHomePage]);
+
+  const showBrand = !isHomePage || scrolledPastHero;
 
   const scrollToSection = (id: string) => {
     if (!isHomePage) {
@@ -52,7 +89,21 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       }`}
     >
       <div className="max-w-4xl mx-auto px-4 py-3 sm:px-8 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+        <Link
+          to="/"
+          onClick={() => {
+            if (isHomePage) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+          aria-hidden={!showBrand}
+          tabIndex={showBrand ? 0 : -1}
+          className={`flex items-center gap-2.5 group shrink-0 transition-all duration-200 ${
+            showBrand
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 -translate-y-1 pointer-events-none'
+          }`}
+        >
           <div className="w-7 h-7 rounded-full overflow-hidden border border-[#EA832B]/40 shadow-sm group-hover:border-[#EA832B] transition-colors shrink-0">
             <img src="/profile.png" alt="Vijai Rangan" className="w-full h-full object-cover" />
           </div>
