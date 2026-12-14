@@ -32,13 +32,11 @@ const FEATURED_WIDGETS: RepoWidget[] = [
   {
     id: 'auc-trap',
     name: 'The AUC Trap',
-    oneLiner: 'Interactive ads-bidding simulator showing how ROC-AUC stays frozen while miscalibration bleeds profit.',
+    oneLiner: 'Ads-bidding simulator and Python script showing how ROC-AUC stays frozen while miscalibration bleeds profit.',
     repoUrl: 'https://github.com/vijaik2k7/auc-trap',
-    internalRoute: '/projects/auc-trap',
-    language: 'Interactive Sim',
+    language: 'Python / TS',
     year: '2026',
     glyph: 'calibration',
-    featured: true,
   },
   {
     id: 'osviewr',
